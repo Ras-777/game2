@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cube Adventure — Animated</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<div id="ui" class="hidden">
+  <span id="score">Score: 0</span>
+  <span id="coins">Coins: 0</span>
+  <button id="menuButton">Menu</button>
+</div>
+
+<!-- Main Menu -->
+<div id="mainMenu" class="menu">
+  <h1>Cube Adventure</h1>
+
+  <div class="menu-row">
+    <button id="startBtn">Start</button>
+    <button id="shopBtn">Shop</button>
+    <button id="inventoryBtn">Inventory</button>
+  </div>
+
+  <div class="menu-row">
+    <button id="settingsBtn">Settings</button>
+    <button id="leaderboardBtn">Leaderboard</button>
+    <!-- Открытие админки вызывает проверку пароля в game.js -->
+    <button id="menuAdminBtn" onclick="openMenu('adminPanel')">Admin</button>
+  </div>
+
+  <div style="margin-top:12px;text-align:center;font-size:13px;color:rgba(255,255,255,0.75);">
+    Player: <span id="playerNameDisplay"></span>
+  </div>
+</div>
+
+<!-- Shop -->
+<div id="shop" class="menu hidden">
+  <h2>Shop</h2>
+  <div id="skinShop" class="shop-grid"></div>
+  <hr>
+  <div id="petShop" class="shop-grid"></div>
+  <div class="menu-row"><button class="closeMenu">Close</button></div>
+</div>
+
+<!-- Inventory -->
+<div id="inventory" class="menu hidden">
+  <h2>Inventory</h2>
+  <div id="skinInventory" class="shop-grid"></div>
+  <hr>
+  <div id="petInventory" class="shop-grid"></div>
+  <div class="menu-row"><button class="closeMenu">Close</button></div>
+</div>
+
+<!-- Settings -->
+<div id="settings" class="menu hidden">
+  <h2>Settings</h2>
+  <label>Theme:
+    <select id="themeSelect">
+      <option value="dark">Dark</option>
+      <option value="light">Light</option>
+    </select>
+  </label>
+  <label>Sound:
+    <input id="soundToggle" type="checkbox" checked>
+  </label>
+  <div class="menu-row"><button class="closeMenu">Close</button></div>
+</div>
+
+<!-- Leaderboard -->
+<div id="leaderboardDiv" class="menu hidden">
+  <h2>Leaderboard</h2>
+  <ol id="leaderList" style="max-height:240px;overflow:auto;padding-left:18px;margin:12px 0;"></ol>
+  <div class="menu-row">
+    <button class="closeMenu">Close</button>
+  </div>
+</div>
+
+<!-- Admin -->
+<div id="adminPanel" class="menu hidden">
+  <h2>Admin Panel</h2>
+
+  <div class="admin-controls">
+    <div class="admin-row">
+      <label for="adminScore">Очки</label>
+      <input id="adminScore" type="number" value="0" />
+      <button id="setScoreBtn">Установить</button>
+    </div>
+
+    <div class="admin-row">
+      <label for="adminCoins">Монеты</label>
+      <input id="adminCoins" type="number" value="0" />
+      <button id="setCoinsBtn">Установить</button>
+    </div>
+
+    <div class="admin-row">
+      <label for="adminObstacleSpeed">Скорость препятствий</label>
+      <input id="adminObstacleSpeed" type="number" step="0.1" min="1" max="40" />
+      <button id="setObstacleSpeedBtn">Установить</button>
+    </div>
+
+    <div class="admin-row">
+      <label for="adminPlayerSize">Размер игрока</label>
+      <input id="adminPlayerSize" type="number" min="24" max="500" />
+      <button id="setPlayerSizeBtn">Установить</button>
+    </div>
+
+    <div class="admin-row">
+      <label for="adminPet">Give Pet</label>
+      <input id="adminPet" type="number" min="0" style="width:70px" />
+      <button id="givePetBtn">Give</button>
+
+      <label for="adminSkin" style="width:auto;margin-left:8px">Give Skin</label>
+      <input id="adminSkin" type="number" min="0" style="width:70px" />
+      <button id="giveSkinBtn">Give</button>
+    </div>
+
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+      <button id="toggleImmortalBtn">Toggle Immortal</button>
+      <button id="clearLeaderboardBtn">Clear Leaderboard</button>
+      <button id="triggerConfettiBtn">Confetti</button>
+      <button id="toggleSoundBtn">Sound On/Off</button>
+      <button id="logoutAdminBtn">Logout Admin</button>
+      <button class="closeMenu">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Game Over -->
+<div id="gameOverScreen" class="menu hidden">
+  <h2>Game Over</h2>
+  <div style="text-align:center;margin:8px 0;">
+    <div id="finalScore" style="font-weight:800">Score: 0</div>
+  </div>
+  <div class="menu-row">
+    <button id="restartBtn">Restart</button>
+    <button class="closeMenu">Close</button>
+  </div>
+</div>
+
+<!-- Achievement popup -->
+<div id="achievement" class="achievement hidden"></div>
+
+<script src="game.js"></script>
+</body>
+</html>
